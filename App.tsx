@@ -19,6 +19,24 @@ function buildExercise3Example() {
   return obj;
 }
 
+function buildExercise3EdgeCases() {
+  const obj: Record<string, unknown> = {
+    name: 'Richard',
+    address: null,
+    list: [1, 2],
+  };
+  setDataAtPath(obj, 'address.country', 'France');
+  setDataAtPath(obj, 'name.first', 'Richard');
+  setDataAtPath(obj, 'a.b.c.d', 42);
+  setDataAtPath(obj, 'list.1', 'deux');
+  setDataAtPath(obj, 'meta', { tags: ['x'], active: false });
+  setDataAtPath(obj, 'meta.active', true);
+  setDataAtPath(obj, 'empty', null);
+  setDataAtPath(obj, '', 'clé vide');
+  setDataAtPath(obj, 'x..y', 'double point');
+  return obj;
+}
+
 export default function App() {
   const [lastSearch, setLastSearch] = useState<string | null>(null);
 
@@ -33,6 +51,8 @@ export default function App() {
 
       <Text style={styles.title}>Exercice 3 — setDataAtPath</Text>
       <Text style={styles.code}>{JSON.stringify(buildExercise3Example(), null, 2)}</Text>
+      <Text style={styles.subtitle}>Cas limites</Text>
+      <Text style={styles.code}>{JSON.stringify(buildExercise3EdgeCases(), null, 2)}</Text>
 
       <StatusBar style="auto" />
     </ScrollView>
@@ -50,6 +70,9 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     marginTop: 16,
+  },
+  subtitle: {
+    fontWeight: '600',
   },
   code: {
     fontFamily: 'Menlo',
